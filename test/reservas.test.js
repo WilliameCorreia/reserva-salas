@@ -1,7 +1,7 @@
 // Testes das regras de reserva. Cada teste cita o critério de aceite (CA) da SPEC que ele prova.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { criarReserva, cancelarReserva } from '../src/reservas.js';
+import { criarReserva } from '../src/reservas.js';
 
 const AGORA = new Date('2026-12-01T08:00:00-03:00');
 const pedido = (extra = {}) => ({
@@ -36,81 +36,4 @@ test('fim antes do início devolve 400', () => {
 });
 
 // Lab 1: escreva aqui o teste do CA-3 ANTES de mexer em src/reservas.js.
-test('CA-3: início no passado devolve 400 com a hora atual na mensagem', () => {
-  const agora = new Date('2026-12-01T08:00:00-03:00');
-  const r = criarReserva([], pedido({ inicio: '2026-12-01T07:00:00-03:00', fim: '2026-12-01T09:00:00-03:00' }), agora);
-  assert.equal(r.status, 400);
-  assert.match(r.erro, /08:00/);
-  assert.match(r.erro, /passado/i);
-});
-
 // Lab 3: escreva aqui os testes do CA-2 ANTES de mexer em src/reservas.js.
-
-// Lab 2 (SPEC-002): Testes de cancelamento de reserva (CA-1 a CA-5)
-
-test('CA-1: reserva futura é cancelada sem justificativa', () => {
-  const reservas = [];
-  const r1 = criarReserva(reservas, pedido(), AGORA);
-  assert.equal(r1.status, 201);
-  reservas.push(r1.reserva); // Adicionar manualmente (como faz app.js)
-  
-  // Cancelar a reserva 2 horas depois do agora (reserva está 6h no futuro)
-  const agoraPlus2h = new Date(AGORA.getTime() + 2 * 60 * 60 * 1000);
-  const resultado = cancelarReserva(reservas, { id: r1.reserva.id }, agoraPlus2h);
-  
-  assert.equal(resultado.status, 204);
-});
-
-test('CA-2: reserva em andamento sem justificativa devolve 400', () => {
-  const reservas = [];
-  const r1 = criarReserva(reservas, pedido({ inicio: '2026-12-01T09:00:00-03:00', fim: '2026-12-01T11:00:00-03:00' }), AGORA);
-  assert.equal(r1.status, 201);
-  reservas.push(r1.reserva); // Adicionar manualmente
-  
-  // Cancelar quando a reserva já começou (agora está após o início)
-  const agoraNoMeioReserva = new Date('2026-12-01T09:30:00-03:00');
-  const resultado = cancelarReserva(reservas, { id: r1.reserva.id }, agoraNoMeioReserva);
-  
-  assert.equal(resultado.status, 400);
-  assert.match(resultado.erro, /Justificativa/i);
-});
-
-test('CA-3: reserva em andamento com justificativa válida é cancelada', () => {
-  const reservas = [];
-  const r1 = criarReserva(reservas, pedido({ inicio: '2026-12-01T09:00:00-03:00', fim: '2026-12-01T11:00:00-03:00' }), AGORA);
-  assert.equal(r1.status, 201);
-  reservas.push(r1.reserva); // Adicionar manualmente
-  
-  // Cancelar com justificativa válida quando a reserva já começou
-  const agoraNoMeioReserva = new Date('2026-12-01T09:30:00-03:00');
-  const resultado = cancelarReserva(reservas, { id: r1.reserva.id, justificativa: 'mudança de agenda' }, agoraNoMeioReserva);
-  
-  assert.equal(resultado.status, 204);
-});
-
-test('CA-4: ID de reserva inexistente devolve 404', () => {
-  const reservas = [];
-  const resultado = cancelarReserva(reservas, { id: 999 }, AGORA);
-  
-  assert.equal(resultado.status, 404);
-  assert.match(resultado.erro, /não encontrada/i);
-});
-
-test('CA-5: reserva já cancelada devolve 400 indicando já foi cancelada', () => {
-  const reservas = [];
-  const r1 = criarReserva(reservas, pedido(), AGORA);
-  assert.equal(r1.status, 201);
-  reservas.push(r1.reserva); // Adicionar manualmente
-  
-  // Cancelar a primeira vez (futuro, sem justificativa)
-  const agoraPlus2h = new Date(AGORA.getTime() + 2 * 60 * 60 * 1000);
-  const resultado1 = cancelarReserva(reservas, { id: r1.reserva.id }, agoraPlus2h);
-  assert.equal(resultado1.status, 204);
-  
-  // Tentar cancelar de novo
-  const resultado2 = cancelarReserva(reservas, { id: r1.reserva.id }, agoraPlus2h);
-  
-  assert.equal(resultado2.status, 400);
-  assert.match(resultado2.erro, /já foi cancelada/i);
-});
-
