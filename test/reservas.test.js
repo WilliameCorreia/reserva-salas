@@ -250,3 +250,40 @@ test('CA-4-SPEC-003: secretaria recebe 404 para ID inexistente', () => {
   assert.match(resultado.erro, /não encontrada/i);
 });
 
+// Desafio Final (SPEC-004): Testes de duração máxima de 4 horas
+
+test('Desafio Final: CA-1 — duração de 2h é aceita (201)', () => {
+  const r = criarReserva([], pedido({
+    inicio: '2026-12-01T14:00:00-03:00',
+    fim: '2026-12-01T16:00:00-03:00'
+  }), AGORA);
+  assert.equal(r.status, 201);
+  assert.equal(r.reserva.sala, 'lab-1');
+});
+
+test('Desafio Final: CA-2 — duração exatamente 4h é aceita (201)', () => {
+  const r = criarReserva([], pedido({
+    inicio: '2026-12-01T14:00:00-03:00',
+    fim: '2026-12-01T18:00:00-03:00'
+  }), AGORA);
+  assert.equal(r.status, 201);
+  assert.equal(r.reserva.sala, 'lab-1');
+});
+
+test('Desafio Final: CA-3 — duração 4h01min recebe 400 com limite', () => {
+  const r = criarReserva([], pedido({
+    inicio: '2026-12-01T14:00:00-03:00',
+    fim: '2026-12-01T18:01:00-03:00'
+  }), AGORA);
+  assert.equal(r.status, 400);
+  assert.match(r.erro, /4 horas/i);
+});
+
+test('Desafio Final: CA-4 — duração 8h recebe 400 com limite', () => {
+  const r = criarReserva([], pedido({
+    inicio: '2026-12-01T08:00:00-03:00',
+    fim: '2026-12-01T16:00:00-03:00'
+  }), AGORA);
+  assert.equal(r.status, 400);
+  assert.match(r.erro, /4 horas/i);
+});

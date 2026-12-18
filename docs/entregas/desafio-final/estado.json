@@ -1,0 +1,66 @@
+{
+  "id": "desafio-final",
+  "titulo": "Desafio Final — Duração máxima de 4 horas",
+  "revisaoBase": "7a354a2",
+  "rota": "entrega",
+  "estado": "aguardando_autorizacao_commit",
+  "plano": {
+    "versao": "v1",
+    "arquivo": "docs/specs/SPEC-004-duracao-maxima.md",
+    "aprovadoPor": "William",
+    "aprovadoEm": "2026-12-18T19:51:48.853Z"
+  },
+  "revisoes": {
+    "qa": {
+      "decisao": "aprovado",
+      "revisao": "7a354a2c13066ab35c9cd4c296ef386bfdd91388",
+      "evidencia": "55/55, borda CA-2 com > confirmada"
+    },
+    "seguranca": {
+      "decisao": "aprovado",
+      "revisao": "7a354a2c13066ab35c9cd4c296ef386bfdd91388",
+      "evidencia": "constante nomeada, sem magic number"
+    },
+    "contrato": {
+      "decisao": "aprovado",
+      "revisao": "7a354a2c13066ab35c9cd4c296ef386bfdd91388",
+      "evidencia": "assinatura inalterada, SPECs integras"
+    }
+  },
+  "revisoresObrigatorios": [
+    "qa",
+    "seguranca",
+    "contrato"
+  ],
+  "autorizacaoCommit": {
+    "por": "William",
+    "em": "2026-12-18T19:54:21.368Z",
+    "revisao": "7a354a2c13066ab35c9cd4c296ef386bfdd91388"
+  },
+  "commit": null,
+  "validacaoPR": null,
+  "rodadaCorrecao": 0,
+  "historico": [
+    {
+      "estado": "rascunho",
+      "em": "2026-12-18T19:49:21.148Z"
+    },
+    {
+      "estado": "plano_aguardando_aprovacao",
+      "em": "2026-12-18T19:49:21.244Z"
+    },
+    {
+      "estado": "em_construcao",
+      "em": "2026-12-18T19:51:48.960Z"
+    },
+    {
+      "estado": "em_revisao",
+      "em": "2026-12-18T19:54:20.974Z"
+    },
+    {
+      "estado": "aguardando_autorizacao_commit",
+      "em": "2026-12-18T19:54:21.266Z"
+    }
+  ],
+  "revisaoAlvo": "7a354a2c13066ab35c9cd4c296ef386bfdd91388"
+}

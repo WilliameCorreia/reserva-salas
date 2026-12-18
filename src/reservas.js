@@ -32,6 +32,12 @@ export function criarReserva(reservas, pedido, agora = new Date()) {
     return { status: 400, erro: `O início não pode estar no passado. Hora atual: ${horaAtual}. Escolha um horário futuro.` };
   }
 
+  // CA-1,2,3,4 (SPEC-004): duração máxima de 4 horas
+  const QUATRO_HORAS_MS = 4 * 60 * 60 * 1000;
+  if (fim - inicio > QUATRO_HORAS_MS) {
+    return { status: 400, erro: 'A reserva não pode ultrapassar 4 horas. Reduza o período.' };
+  }
+
   // CA-2 (SPEC-001): conflito de horário na mesma sala é recusado com 409. (Lab 3)
   const reservasNaMesmaSala = reservas.filter((r) => r.sala === pedido.sala && r.status === 'ativa');
   for (const reservaExistente of reservasNaMesmaSala) {
