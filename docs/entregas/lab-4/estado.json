@@ -3,7 +3,7 @@
   "titulo": "Lab 4 — Mini-fábrica: secretaria cancela qualquer reserva",
   "revisaoBase": "ba1513d",
   "rota": "entrega",
-  "estado": "aguardando_autorizacao_commit",
+  "estado": "concluida",
   "plano": {
     "versao": "v1",
     "arquivo": "docs/specs/SPEC-003-secretaria-cancela.md",
@@ -37,8 +37,15 @@
     "em": "2026-12-18T19:40:34.884Z",
     "revisao": "ba1513de31dcea9085388ef2ac986eb8dd80437e"
   },
-  "commit": null,
-  "validacaoPR": null,
+  "commit": {
+    "sha": "7a354a2c13066ab35c9cd4c296ef386bfdd91388",
+    "revisao": "ba1513de31dcea9085388ef2ac986eb8dd80437e"
+  },
+  "validacaoPR": {
+    "ciVerde": true,
+    "aprovadoPor": "William",
+    "url": "https://github.local/reserva-salas/commit/7a354a2c13066ab35c9cd4c296ef386bfdd91388"
+  },
   "rodadaCorrecao": 0,
   "historico": [
     {
@@ -60,6 +67,14 @@
     {
       "estado": "aguardando_autorizacao_commit",
       "em": "2026-12-18T19:40:34.788Z"
+    },
+    {
+      "estado": "pr_em_validacao",
+      "em": "2026-12-18T19:40:39.848Z"
+    },
+    {
+      "estado": "concluida",
+      "em": "2026-12-18T19:40:40.046Z"
     }
   ],
   "revisaoAlvo": "ba1513de31dcea9085388ef2ac986eb8dd80437e"

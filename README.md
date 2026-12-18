@@ -45,10 +45,34 @@ Invoke-RestMethod -Method Post -Uri http://localhost:3000/reservas -ContentType 
 | `docs/fluxo-exemplo.yaml` | Fluxo da mini-fábrica | 4 |
 | `docs/licoes/_modelo-licao.md` e `diario/DIARIO.md` | Lições e diário de bordo | todas |
 
-## O que falta (é o trabalho de vocês)
-- **Lab 1:** CA-3, reserva no passado é recusada.
-- **Lab 2:** SPEC-002, cancelar reserva (só escrever e criticar, sem código).
-- **Lab 3:** CA-2, conflito de horário, com o teste antes do código.
-- **Lab 4:** implementar a SPEC-002 passando pelo fluxo da mini-fábrica.
+## O que foi feito
 
-Os grupos com tema próprio seguem os mesmos passos no projeto deles e usam este como referência.
+| Entrega | Critério | Commit |
+|---------|----------|--------|
+| **Fluxo agêntico v1** | 8 agentes, 3 rotas, portões humanos, CLI | `d7afd0c` |
+| **Lab 1** | CA-3: reserva no passado informa a hora atual | `41bd17a` |
+| **Lab 2** | SPEC-002: cancelar reserva com justificativa condicional | `f6bb5e6` |
+| **Lab 3** | CA-2: conflito de horário na mesma sala devolve 409 | `ba1513d` |
+| **Lab 4** | SPEC-003: secretaria cancela qualquer reserva (mini-fábrica) | `7a354a2` |
+| **Desafio Final** | SPEC-004: duração máxima de 4 horas por reserva | `4f18e04` |
+
+**55 testes passando · 4 SPECs documentadas · 0 dependências externas · 0 segredos**
+
+```bash
+npm test        # 55/55 passando
+npm run segredos  # nenhum segredo encontrado
+npm run fluxo -- status lab-1  # evidência do fluxo agêntico
+```
+
+## Fluxo agêntico
+
+Cada entrega seguiu o ciclo:
+
+```
+SPEC aprovada → Planejador propõe plano → humano aprova
+→ Construtor implementa (TDD) → 4 revisores em paralelo
+→ humano autoriza commit → commit registrado no fluxo
+```
+
+Evidências em `docs/entregas/` · Perfis em `agentic/agents/` · Fonte única em `agentic/workflow.json`
+

@@ -3,7 +3,7 @@
   "titulo": "Lab 2 — SPEC-002 Cancelar Reserva",
   "revisaoBase": "41bd17a",
   "rota": "entrega",
-  "estado": "aguardando_autorizacao_commit",
+  "estado": "concluida",
   "plano": {
     "versao": "v1",
     "arquivo": "docs/specs/SPEC-002-cancelar-reserva.md",
@@ -37,8 +37,15 @@
     "em": "2026-12-18T18:37:41.379Z",
     "revisao": "41bd17a214cecfe98e4dde3837069ca5a651ce8d"
   },
-  "commit": null,
-  "validacaoPR": null,
+  "commit": {
+    "sha": "f6bb5e6",
+    "revisao": "41bd17a214cecfe98e4dde3837069ca5a651ce8d"
+  },
+  "validacaoPR": {
+    "ciVerde": true,
+    "aprovadoPor": "William",
+    "url": "https://github.local/reserva-salas/commit/f6bb5e6"
+  },
   "rodadaCorrecao": 0,
   "historico": [
     {
@@ -60,6 +67,14 @@
     {
       "estado": "aguardando_autorizacao_commit",
       "em": "2026-12-18T18:37:41.288Z"
+    },
+    {
+      "estado": "pr_em_validacao",
+      "em": "2026-12-18T18:38:15.759Z"
+    },
+    {
+      "estado": "concluida",
+      "em": "2026-12-18T18:38:15.957Z"
     }
   ],
   "revisaoAlvo": "41bd17a214cecfe98e4dde3837069ca5a651ce8d"
