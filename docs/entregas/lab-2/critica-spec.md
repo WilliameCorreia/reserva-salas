@@ -36,7 +36,7 @@ Permanecem fora desta entrega: autenticação, autorização por responsável, s
 ## 5. Nota
 
 - **Versão original:** 6/10 — tinha problema, usuários, cinco comportamentos e fora de escopo, mas faltavam contrato HTTP e efeitos observáveis completos.
-- **Versão corrigida:** 9/10 — contrato, estado, dependência e bordas ficaram explícitos; a autenticação continua fora de escopo por decisão registrada.
+- **Versão corrigida nesta entrega documental:** 10/10 — contrato, estado, dependência e bordas estão explícitos; a autenticação é uma exclusão deliberada, registrada em “Fora de escopo”, e não bloqueia nenhum critério deste laboratório.
 
 ## Decisões aplicadas na revisão
 

@@ -3,6 +3,10 @@
 API de reserva de salas, pequena de propósito, para praticar engenharia de software com agentes de IA.
 Serve para qualquer ferramenta: Claude Code, GitHub Copilot, Gemini CLI ou outra.
 
+## Entrega do Lab 2
+
+**[Abrir a entrega documental do Lab 2](docs/entregas/lab-2/README.md)** — SPEC-002, crítica formal e registro do processo.
+
 ## Começar em 3 minutos
 ```bash
 # 1. Copie esta pasta para o repositório do seu grupo (ou use o repositório-modelo da turma)
@@ -51,7 +55,7 @@ Invoke-RestMethod -Method Post -Uri http://localhost:3000/reservas -ContentType 
 |---------|----------|--------|
 | **Fluxo agêntico v1** | 8 agentes, 3 rotas, portões humanos, CLI | `d7afd0c` |
 | **Lab 1** | CA-3: reserva no passado informa a hora atual | `41bd17a` |
-| **Lab 2** | SPEC-002 escrita e criticada; o código foi antecipado por engano no mesmo commit | `f6bb5e6` |
+| **[Lab 2](docs/entregas/lab-2/README.md)** | SPEC-002 escrita e criticada; o código foi antecipado por engano no mesmo commit | `f6bb5e6` |
 | **Lab 3** | CA-2: conflito de horário na mesma sala devolve 409 | `ba1513d` |
 | **Lab 4 — obrigatório** | Implementação da SPEC-002 já estava antecipada; desvio registrado no diário | `f6bb5e6` |
 | **Lab 4 — desafio** | SPEC-003: secretaria cancela qualquer reserva (mini-fábrica) | `7a354a2` |
