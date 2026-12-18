@@ -1,7 +1,7 @@
 {
   "id": "lab-4",
   "titulo": "Lab 4 — Mini-fábrica: secretaria cancela qualquer reserva",
-  "revisaoBase": "ba1513d",
+  "revisaoBase": "06aa553",
   "rota": "entrega",
   "estado": "concluida",
   "plano": {
@@ -13,17 +13,17 @@
   "revisoes": {
     "qa": {
       "decisao": "aprovado",
-      "revisao": "ba1513de31dcea9085388ef2ac986eb8dd80437e",
+      "revisao": "06aa553c3c3e731ae019a642e9e47b38b12620f3",
       "evidencia": "51/51, 4 CAs SPEC-003 + SPEC-002 intacta"
     },
     "seguranca": {
       "decisao": "aprovado",
-      "revisao": "ba1513de31dcea9085388ef2ac986eb8dd80437e",
+      "revisao": "06aa553c3c3e731ae019a642e9e47b38b12620f3",
       "evidencia": "whitelist de papel, 6 edge cases, sem bypass"
     },
     "contrato": {
       "decisao": "aprovado",
-      "revisao": "ba1513de31dcea9085388ef2ac986eb8dd80437e",
+      "revisao": "06aa553c3c3e731ae019a642e9e47b38b12620f3",
       "evidencia": "retrocompativel, assinatura inalterada"
     }
   },
@@ -35,16 +35,16 @@
   "autorizacaoCommit": {
     "por": "William",
     "em": "2026-12-18T19:40:34.884Z",
-    "revisao": "ba1513de31dcea9085388ef2ac986eb8dd80437e"
+    "revisao": "06aa553c3c3e731ae019a642e9e47b38b12620f3"
   },
   "commit": {
-    "sha": "7a354a2c13066ab35c9cd4c296ef386bfdd91388",
-    "revisao": "ba1513de31dcea9085388ef2ac986eb8dd80437e"
+    "sha": "6db55a438822a8ea57afd5e55a237760bd678498",
+    "revisao": "06aa553c3c3e731ae019a642e9e47b38b12620f3"
   },
   "validacaoPR": {
     "ciVerde": true,
     "aprovadoPor": "William",
-    "url": "https://github.local/reserva-salas/commit/7a354a2c13066ab35c9cd4c296ef386bfdd91388"
+    "url": "https://github.local/reserva-salas/commit/6db55a438822a8ea57afd5e55a237760bd678498"
   },
   "rodadaCorrecao": 0,
   "historico": [
@@ -77,5 +77,5 @@
       "em": "2026-12-18T19:40:40.046Z"
     }
   ],
-  "revisaoAlvo": "ba1513de31dcea9085388ef2ac986eb8dd80437e"
+  "revisaoAlvo": "06aa553c3c3e731ae019a642e9e47b38b12620f3"
 }

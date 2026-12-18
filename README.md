@@ -55,11 +55,11 @@ Invoke-RestMethod -Method Post -Uri http://localhost:3000/reservas -ContentType 
 |---------|----------|--------|
 | **Fluxo agêntico v1** | 8 agentes, 3 rotas, portões humanos, CLI | `d7afd0c` |
 | **Lab 1** | CA-3: reserva no passado informa a hora atual | `41bd17a` |
-| **[Lab 2](docs/entregas/lab-2/README.md)** | SPEC-002 escrita e criticada; o código foi antecipado por engano no mesmo commit | `f6bb5e6` |
-| **Lab 3** | CA-2: conflito de horário na mesma sala devolve 409 | `ba1513d` |
-| **Lab 4 — obrigatório** | Implementação da SPEC-002 já estava antecipada; desvio registrado no diário | `f6bb5e6` |
-| **Lab 4 — desafio** | SPEC-003: secretaria cancela qualquer reserva (mini-fábrica) | `7a354a2` |
-| **Desafio Final** | SPEC-004: duração máxima de 4 horas por reserva | `4f18e04` |
+| **[Lab 2](docs/entregas/lab-2/README.md)** | SPEC-002 escrita e criticada | `e4365e2` |
+| **Lab 3** | CA-2: conflito de horário na mesma sala devolve 409 | `06aa553` |
+| **Lab 4 — obrigatório** | Implementação da SPEC-002 com justificativa condicional | `a6bb859` |
+| **Lab 4 — desafio** | SPEC-003: secretaria cancela qualquer reserva (mini-fábrica) | `6db55a4` |
+| **Desafio Final** | SPEC-004: duração máxima de 4 horas por reserva | `7bcefcc` |
 
 **61 testes passando · 4 SPECs documentadas · 0 dependências externas · 0 segredos**
 

@@ -1,7 +1,7 @@
 {
   "id": "desafio-final",
   "titulo": "Desafio Final — Duração máxima de 4 horas",
-  "revisaoBase": "7a354a2",
+  "revisaoBase": "6db55a4",
   "rota": "entrega",
   "estado": "concluida",
   "plano": {
@@ -13,17 +13,17 @@
   "revisoes": {
     "qa": {
       "decisao": "aprovado",
-      "revisao": "7a354a2c13066ab35c9cd4c296ef386bfdd91388",
+      "revisao": "6db55a438822a8ea57afd5e55a237760bd678498",
       "evidencia": "55/55, borda CA-2 com > confirmada"
     },
     "seguranca": {
       "decisao": "aprovado",
-      "revisao": "7a354a2c13066ab35c9cd4c296ef386bfdd91388",
+      "revisao": "6db55a438822a8ea57afd5e55a237760bd678498",
       "evidencia": "constante nomeada, sem magic number"
     },
     "contrato": {
       "decisao": "aprovado",
-      "revisao": "7a354a2c13066ab35c9cd4c296ef386bfdd91388",
+      "revisao": "6db55a438822a8ea57afd5e55a237760bd678498",
       "evidencia": "assinatura inalterada, SPECs integras"
     }
   },
@@ -35,16 +35,16 @@
   "autorizacaoCommit": {
     "por": "William",
     "em": "2026-12-18T19:54:21.368Z",
-    "revisao": "7a354a2c13066ab35c9cd4c296ef386bfdd91388"
+    "revisao": "6db55a438822a8ea57afd5e55a237760bd678498"
   },
   "commit": {
-    "sha": "4f18e04e98538fde4ce73ba5620c7907d311a0f7",
-    "revisao": "7a354a2c13066ab35c9cd4c296ef386bfdd91388"
+    "sha": "7bcefccf5738433281d900efdef7fdfe2cd4bf4f",
+    "revisao": "6db55a438822a8ea57afd5e55a237760bd678498"
   },
   "validacaoPR": {
     "ciVerde": true,
     "aprovadoPor": "William",
-    "url": "https://github.local/reserva-salas/commit/4f18e04e98538fde4ce73ba5620c7907d311a0f7"
+    "url": "https://github.local/reserva-salas/commit/7bcefccf5738433281d900efdef7fdfe2cd4bf4f"
   },
   "rodadaCorrecao": 0,
   "historico": [
@@ -77,5 +77,5 @@
       "em": "2026-12-18T19:54:27.336Z"
     }
   ],
-  "revisaoAlvo": "7a354a2c13066ab35c9cd4c296ef386bfdd91388"
+  "revisaoAlvo": "6db55a438822a8ea57afd5e55a237760bd678498"
 }

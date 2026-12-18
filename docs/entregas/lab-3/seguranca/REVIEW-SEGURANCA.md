@@ -2,7 +2,7 @@
 
 **Data:** 2026-12-18  
 **Revisor:** Segurança (Subagente)  
-**SHA:** f6bb5e686ad593b37624ce2aaad23f0bb3afc426  
+**SHA:** a6bb859bdf2420c36112a60f2c98d2d1a31bc6ba  
 **Status:** ✓ APROVADO
 
 ---

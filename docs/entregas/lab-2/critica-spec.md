@@ -1,7 +1,7 @@
 # Crítica da SPEC-002 · correção do Lab 2
 
 - **Data da correção:** 18/12/2026
-- **Objeto avaliado:** versão original da SPEC-002 registrada no commit `f6bb5e6`
+- **Objeto avaliado:** versão original da SPEC-002 registrada no commit `e4365e2`
 - **Regra do professor:** no Lab 2, escrever e criticar a SPEC; a implementação pertence ao Lab 4.
 
 ## 1. Critérios não testáveis ou incompletos

@@ -45,7 +45,7 @@ Quem não registra o erro, repete o erro.
 - Os 4 revisores paralelos (QA, Segurança, Contrato, Tela) identificaram que `--dir` no CLI aceitava caminhos fora do projeto — corrigido antes do commit.
 
 **Erros do agente (pelo menos 1, com evidência):**
-- O Lab 2 pedia somente escrever e criticar a SPEC-002, mas o agente também planejou e implementou o cancelamento no commit `f6bb5e6`. A implementação pertencia ao Lab 4.
+- O Lab 2 pedia somente escrever e criticar a SPEC-002, mas o agente também planejou e implementou o cancelamento no mesmo commit. A implementação pertencia ao Lab 4. O histórico foi depois reorganizado para separar documentação (`e4365e2`) de implementação (`a6bb859`), preservando o conteúdo e este registro do desvio.
 - A SPEC foi implementada ainda com `Situação: rascunho` e sem um relatório formal do comando `/revisar-spec`.
 - O revisor de Segurança criou `test-seguranca-lab2.mjs` fora da pasta `test/`, causando uma falha adicional até o arquivo ser removido.
 
