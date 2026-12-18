@@ -1,0 +1,66 @@
+{
+  "id": "lab-4",
+  "titulo": "Lab 4 — Mini-fábrica: secretaria cancela qualquer reserva",
+  "revisaoBase": "ba1513d",
+  "rota": "entrega",
+  "estado": "aguardando_autorizacao_commit",
+  "plano": {
+    "versao": "v1",
+    "arquivo": "docs/specs/SPEC-003-secretaria-cancela.md",
+    "aprovadoPor": "William",
+    "aprovadoEm": "2026-12-18T19:29:08.550Z"
+  },
+  "revisoes": {
+    "qa": {
+      "decisao": "aprovado",
+      "revisao": "ba1513de31dcea9085388ef2ac986eb8dd80437e",
+      "evidencia": "51/51, 4 CAs SPEC-003 + SPEC-002 intacta"
+    },
+    "seguranca": {
+      "decisao": "aprovado",
+      "revisao": "ba1513de31dcea9085388ef2ac986eb8dd80437e",
+      "evidencia": "whitelist de papel, 6 edge cases, sem bypass"
+    },
+    "contrato": {
+      "decisao": "aprovado",
+      "revisao": "ba1513de31dcea9085388ef2ac986eb8dd80437e",
+      "evidencia": "retrocompativel, assinatura inalterada"
+    }
+  },
+  "revisoresObrigatorios": [
+    "qa",
+    "seguranca",
+    "contrato"
+  ],
+  "autorizacaoCommit": {
+    "por": "William",
+    "em": "2026-12-18T19:40:34.884Z",
+    "revisao": "ba1513de31dcea9085388ef2ac986eb8dd80437e"
+  },
+  "commit": null,
+  "validacaoPR": null,
+  "rodadaCorrecao": 0,
+  "historico": [
+    {
+      "estado": "rascunho",
+      "em": "2026-12-18T18:50:39.015Z"
+    },
+    {
+      "estado": "plano_aguardando_aprovacao",
+      "em": "2026-12-18T18:52:44.131Z"
+    },
+    {
+      "estado": "em_construcao",
+      "em": "2026-12-18T19:29:08.646Z"
+    },
+    {
+      "estado": "em_revisao",
+      "em": "2026-12-18T19:40:34.484Z"
+    },
+    {
+      "estado": "aguardando_autorizacao_commit",
+      "em": "2026-12-18T19:40:34.788Z"
+    }
+  ],
+  "revisaoAlvo": "ba1513de31dcea9085388ef2ac986eb8dd80437e"
+}

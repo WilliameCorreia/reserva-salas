@@ -68,7 +68,10 @@ export function criarReserva(reservas, pedido, agora = new Date()) {
 /**
  * Tenta cancelar uma reserva.
  * @param {Array} reservas  reservas que já existem
- * @param {object} pedido   { id, justificativa? } onde justificativa é obrigatória se a reserva já começou
+ * @param {object} pedido   { id, justificativa?, papel? } onde:
+ *   - id (obrigatório): número da reserva
+ *   - justificativa (opcional): obrigatória se papel=professor E reserva já começou
+ *   - papel (opcional): 'professor' | 'secretaria', padrão 'professor'
  * @param {Date} agora      momento atual (injetado para o teste controlar o tempo)
  */
 export function cancelarReserva(reservas, pedido, agora = new Date()) {
@@ -82,12 +85,21 @@ export function cancelarReserva(reservas, pedido, agora = new Date()) {
     return { status: 404, erro: `Reserva não encontrada: ${pedido.id}` };
   }
 
-  // CA-5: Validar se já foi cancelada
+  // CA-5/CA-3: Validar se já foi cancelada (vale para ambos os papéis)
   if (reserva.status === 'cancelada') {
     return { status: 400, erro: 'Esta reserva já foi cancelada' };
   }
 
-  // CA-2 e CA-3: Se a reserva já começou, justificativa é obrigatória
+  // Normalizar papel: se inválido ou ausente, usa 'professor' (padrão seguro)
+  const papel = ['professor', 'secretaria'].includes(pedido.papel) ? pedido.papel : 'professor';
+
+  // SPEC-003: Se secretaria, ignora todas as validações de justificativa
+  if (papel === 'secretaria') {
+    reserva.status = 'cancelada';
+    return { status: 204 };
+  }
+
+  // SPEC-002: Se professor, valida justificativa se reserva já começou
   const inicio = new Date(reserva.inicio);
   if (agora >= inicio) {
     // Reserva já começou
@@ -96,7 +108,7 @@ export function cancelarReserva(reservas, pedido, agora = new Date()) {
     }
   }
 
-  // CA-1 e CA-3: Cancelar a reserva
+  // Cancelar a reserva
   reserva.status = 'cancelada';
   return { status: 204 };
 }

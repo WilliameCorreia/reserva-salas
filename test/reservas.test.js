@@ -196,3 +196,57 @@ test('CA-5: reserva já cancelada devolve 400 indicando já foi cancelada', () =
   assert.match(resultado2.erro, /já foi cancelada/i);
 });
 
+// Lab 4 (SPEC-003): Testes de cancelamento de reserva pela secretaria (CA-1 a CA-4)
+
+test('CA-1-SPEC-003: secretaria cancela reserva futura sem justificativa', () => {
+  const reservas = [];
+  const r1 = criarReserva(reservas, pedido(), AGORA);
+  assert.equal(r1.status, 201);
+  reservas.push(r1.reserva);
+  
+  // Cancelar como secretaria, 2 horas depois, sem justificativa
+  const agoraPlus2h = new Date(AGORA.getTime() + 2 * 60 * 60 * 1000);
+  const resultado = cancelarReserva(reservas, { id: r1.reserva.id, papel: 'secretaria' }, agoraPlus2h);
+  
+  assert.equal(resultado.status, 204);
+});
+
+test('CA-2-SPEC-003: secretaria cancela reserva em andamento sem justificativa', () => {
+  const reservas = [];
+  const r1 = criarReserva(reservas, pedido({ inicio: '2026-12-01T09:00:00-03:00', fim: '2026-12-01T11:00:00-03:00' }), AGORA);
+  assert.equal(r1.status, 201);
+  reservas.push(r1.reserva);
+  
+  // Cancelar como secretaria quando reserva já começou, sem justificativa
+  const agoraNoMeioReserva = new Date('2026-12-01T09:30:00-03:00');
+  const resultado = cancelarReserva(reservas, { id: r1.reserva.id, papel: 'secretaria' }, agoraNoMeioReserva);
+  
+  assert.equal(resultado.status, 204);
+});
+
+test('CA-3-SPEC-003: secretaria recebe 400 ao tentar cancelar reserva já cancelada', () => {
+  const reservas = [];
+  const r1 = criarReserva(reservas, pedido(), AGORA);
+  assert.equal(r1.status, 201);
+  reservas.push(r1.reserva);
+  
+  // Cancelar uma primeira vez
+  const agoraPlus2h = new Date(AGORA.getTime() + 2 * 60 * 60 * 1000);
+  const resultado1 = cancelarReserva(reservas, { id: r1.reserva.id, papel: 'secretaria' }, agoraPlus2h);
+  assert.equal(resultado1.status, 204);
+  
+  // Tentar cancelar de novo como secretaria
+  const resultado2 = cancelarReserva(reservas, { id: r1.reserva.id, papel: 'secretaria' }, agoraPlus2h);
+  
+  assert.equal(resultado2.status, 400);
+  assert.match(resultado2.erro, /já foi cancelada/i);
+});
+
+test('CA-4-SPEC-003: secretaria recebe 404 para ID inexistente', () => {
+  const reservas = [];
+  const resultado = cancelarReserva(reservas, { id: 999, papel: 'secretaria' }, AGORA);
+  
+  assert.equal(resultado.status, 404);
+  assert.match(resultado.erro, /não encontrada/i);
+});
+
