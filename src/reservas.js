@@ -40,6 +40,43 @@ export function criarReserva(reservas, pedido, agora = new Date()) {
     inicio: inicio.toISOString(),
     fim: fim.toISOString(),
     responsavel: pedido.responsavel,
+    status: 'ativa',
   };
   return { status: 201, reserva };
+}
+
+/**
+ * Tenta cancelar uma reserva.
+ * @param {Array} reservas  reservas que já existem
+ * @param {object} pedido   { id, justificativa? } onde justificativa é obrigatória se a reserva já começou
+ * @param {Date} agora      momento atual (injetado para o teste controlar o tempo)
+ */
+export function cancelarReserva(reservas, pedido, agora = new Date()) {
+  // CA-4: Validar se a reserva existe
+  if (!pedido?.id) {
+    return { status: 400, erro: 'ID da reserva é obrigatório' };
+  }
+
+  const reserva = reservas.find((r) => r.id === pedido.id);
+  if (!reserva) {
+    return { status: 404, erro: `Reserva não encontrada: ${pedido.id}` };
+  }
+
+  // CA-5: Validar se já foi cancelada
+  if (reserva.status === 'cancelada') {
+    return { status: 400, erro: 'Esta reserva já foi cancelada' };
+  }
+
+  // CA-2 e CA-3: Se a reserva já começou, justificativa é obrigatória
+  const inicio = new Date(reserva.inicio);
+  if (agora >= inicio) {
+    // Reserva já começou
+    if (!pedido.justificativa || pedido.justificativa.trim().length === 0) {
+      return { status: 400, erro: 'Justificativa obrigatória quando a reserva já começou' };
+    }
+  }
+
+  // CA-1 e CA-3: Cancelar a reserva
+  reserva.status = 'cancelada';
+  return { status: 204 };
 }
