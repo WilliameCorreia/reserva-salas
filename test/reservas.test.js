@@ -36,4 +36,12 @@ test('fim antes do início devolve 400', () => {
 });
 
 // Lab 1: escreva aqui o teste do CA-3 ANTES de mexer em src/reservas.js.
+test('CA-3: início no passado devolve 400 com a hora atual na mensagem', () => {
+  const agora = new Date('2026-12-01T08:00:00-03:00');
+  const r = criarReserva([], pedido({ inicio: '2026-12-01T07:00:00-03:00', fim: '2026-12-01T09:00:00-03:00' }), agora);
+  assert.equal(r.status, 400);
+  assert.match(r.erro, /08:00/);
+  assert.match(r.erro, /passado/i);
+});
+
 // Lab 3: escreva aqui os testes do CA-2 ANTES de mexer em src/reservas.js.
