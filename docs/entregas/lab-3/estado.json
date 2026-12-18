@@ -1,0 +1,66 @@
+{
+  "id": "lab-3",
+  "titulo": "Lab 3 — CA-2 conflito de horário na mesma sala",
+  "revisaoBase": "f6bb5e6",
+  "rota": "entrega",
+  "estado": "aguardando_autorizacao_commit",
+  "plano": {
+    "versao": "v1",
+    "arquivo": "docs/specs/SPEC-001-reservar-sala.md",
+    "aprovadoPor": "William",
+    "aprovadoEm": "2026-12-18T18:45:49.786Z"
+  },
+  "revisoes": {
+    "qa": {
+      "decisao": "aprovado",
+      "revisao": "f6bb5e686ad593b37624ce2aaad23f0bb3afc426",
+      "evidencia": "47/47, 4 cenários CA-2 validados"
+    },
+    "seguranca": {
+      "decisao": "aprovado",
+      "revisao": "f6bb5e686ad593b37624ce2aaad23f0bb3afc426",
+      "evidencia": "sem crashes, comparadores corretos"
+    },
+    "contrato": {
+      "decisao": "aprovado",
+      "revisao": "f6bb5e686ad593b37624ce2aaad23f0bb3afc426",
+      "evidencia": "assinatura inalterada, 409 correto"
+    }
+  },
+  "revisoresObrigatorios": [
+    "qa",
+    "seguranca",
+    "contrato"
+  ],
+  "autorizacaoCommit": {
+    "por": "William",
+    "em": "2026-12-18T18:49:44.310Z",
+    "revisao": "f6bb5e686ad593b37624ce2aaad23f0bb3afc426"
+  },
+  "commit": null,
+  "validacaoPR": null,
+  "rodadaCorrecao": 0,
+  "historico": [
+    {
+      "estado": "rascunho",
+      "em": "2026-12-18T18:42:16.427Z"
+    },
+    {
+      "estado": "plano_aguardando_aprovacao",
+      "em": "2026-12-18T18:42:16.523Z"
+    },
+    {
+      "estado": "em_construcao",
+      "em": "2026-12-18T18:45:49.884Z"
+    },
+    {
+      "estado": "em_revisao",
+      "em": "2026-12-18T18:49:43.915Z"
+    },
+    {
+      "estado": "aguardando_autorizacao_commit",
+      "em": "2026-12-18T18:49:44.212Z"
+    }
+  ],
+  "revisaoAlvo": "f6bb5e686ad593b37624ce2aaad23f0bb3afc426"
+}

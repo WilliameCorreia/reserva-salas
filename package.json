@@ -11,6 +11,7 @@
     "start": "node src/server.js",
     "test": "node --test",
     "segredos": "node scripts/bloqueia-segredo.js --tudo",
+    "fluxo": "node scripts/fluxo-agentico.js",
     "hooks:git": "git config core.hooksPath .githooks"
   }
 }
