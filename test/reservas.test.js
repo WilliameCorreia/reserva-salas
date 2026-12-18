@@ -157,6 +157,57 @@ test('CA-2: reserva em andamento sem justificativa devolve 400', () => {
   assert.match(resultado.erro, /Justificativa/i);
 });
 
+test('CA-2 borda: justificativa só com espaços é inválida', () => {
+  const reservas = [];
+  const r1 = criarReserva(reservas, pedido({ inicio: '2026-12-01T09:00:00-03:00', fim: '2026-12-01T11:00:00-03:00' }), AGORA);
+  assert.equal(r1.status, 201);
+  reservas.push(r1.reserva);
+
+  const resultado = cancelarReserva(
+    reservas,
+    { id: r1.reserva.id, justificativa: '   ' },
+    new Date('2026-12-01T09:30:00-03:00'),
+  );
+
+  assert.equal(resultado.status, 400);
+  assert.match(resultado.erro, /Justificativa/i);
+  assert.equal(reservas[0].status, 'ativa');
+});
+
+test('CA-2 borda: justificativa que não é texto é inválida', () => {
+  const reservas = [];
+  const r1 = criarReserva(reservas, pedido({ inicio: '2026-12-01T09:00:00-03:00', fim: '2026-12-01T11:00:00-03:00' }), AGORA);
+  assert.equal(r1.status, 201);
+  reservas.push(r1.reserva);
+
+  const resultado = cancelarReserva(
+    reservas,
+    { id: r1.reserva.id, justificativa: 123 },
+    new Date('2026-12-01T09:30:00-03:00'),
+  );
+
+  assert.equal(resultado.status, 400);
+  assert.match(resultado.erro, /Justificativa/i);
+  assert.equal(reservas[0].status, 'ativa');
+});
+
+test('CA-2 borda: exatamente no início exige justificativa', () => {
+  const reservas = [];
+  const r1 = criarReserva(reservas, pedido({ inicio: '2026-12-01T09:00:00-03:00', fim: '2026-12-01T11:00:00-03:00' }), AGORA);
+  assert.equal(r1.status, 201);
+  reservas.push(r1.reserva);
+
+  const resultado = cancelarReserva(
+    reservas,
+    { id: r1.reserva.id },
+    new Date('2026-12-01T09:00:00-03:00'),
+  );
+
+  assert.equal(resultado.status, 400);
+  assert.match(resultado.erro, /Justificativa/i);
+  assert.equal(reservas[0].status, 'ativa');
+});
+
 test('CA-3: reserva em andamento com justificativa válida é cancelada', () => {
   const reservas = [];
   const r1 = criarReserva(reservas, pedido({ inicio: '2026-12-01T09:00:00-03:00', fim: '2026-12-01T11:00:00-03:00' }), AGORA);
@@ -174,6 +225,13 @@ test('CA-4: ID de reserva inexistente devolve 404', () => {
   const reservas = [];
   const resultado = cancelarReserva(reservas, { id: 999 }, AGORA);
   
+  assert.equal(resultado.status, 404);
+  assert.match(resultado.erro, /não encontrada/i);
+});
+
+test('CA-4 borda: ID zero devolve 404', () => {
+  const resultado = cancelarReserva([], { id: 0 }, AGORA);
+
   assert.equal(resultado.status, 404);
   assert.match(resultado.erro, /não encontrada/i);
 });

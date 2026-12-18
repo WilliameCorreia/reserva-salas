@@ -51,15 +51,16 @@ Invoke-RestMethod -Method Post -Uri http://localhost:3000/reservas -ContentType 
 |---------|----------|--------|
 | **Fluxo agêntico v1** | 8 agentes, 3 rotas, portões humanos, CLI | `d7afd0c` |
 | **Lab 1** | CA-3: reserva no passado informa a hora atual | `41bd17a` |
-| **Lab 2** | SPEC-002: cancelar reserva com justificativa condicional | `f6bb5e6` |
+| **Lab 2** | SPEC-002 escrita e criticada; o código foi antecipado por engano no mesmo commit | `f6bb5e6` |
 | **Lab 3** | CA-2: conflito de horário na mesma sala devolve 409 | `ba1513d` |
-| **Lab 4** | SPEC-003: secretaria cancela qualquer reserva (mini-fábrica) | `7a354a2` |
+| **Lab 4 — obrigatório** | Implementação da SPEC-002 já estava antecipada; desvio registrado no diário | `f6bb5e6` |
+| **Lab 4 — desafio** | SPEC-003: secretaria cancela qualquer reserva (mini-fábrica) | `7a354a2` |
 | **Desafio Final** | SPEC-004: duração máxima de 4 horas por reserva | `4f18e04` |
 
-**55 testes passando · 4 SPECs documentadas · 0 dependências externas · 0 segredos**
+**61 testes passando · 4 SPECs documentadas · 0 dependências externas · 0 segredos**
 
 ```bash
-npm test        # 55/55 passando
+npm test        # 61/61 passando
 npm run segredos  # nenhum segredo encontrado
 npm run fluxo -- status lab-1  # evidência do fluxo agêntico
 ```

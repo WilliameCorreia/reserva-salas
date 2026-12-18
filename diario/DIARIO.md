@@ -45,10 +45,19 @@ Quem não registra o erro, repete o erro.
 - Os 4 revisores paralelos (QA, Segurança, Contrato, Tela) identificaram que `--dir` no CLI aceitava caminhos fora do projeto — corrigido antes do commit.
 
 **Erros do agente (pelo menos 1, com evidência):**
-- O agente revisor de Segurança criou o arquivo `test-seguranca-lab2.mjs` na raiz do projeto, fora da pasta `test/`. Isso fez o `npm test` contar 1 falha a mais. Foi necessário remover o arquivo manualmente antes de prosseguir.
+- O Lab 2 pedia somente escrever e criticar a SPEC-002, mas o agente também planejou e implementou o cancelamento no commit `f6bb5e6`. A implementação pertencia ao Lab 4.
+- A SPEC foi implementada ainda com `Situação: rascunho` e sem um relatório formal do comando `/revisar-spec`.
+- O revisor de Segurança criou `test-seguranca-lab2.mjs` fora da pasta `test/`, causando uma falha adicional até o arquivo ser removido.
+
+**Correção posterior da entrega:**
+- A crítica formal foi registrada em `docs/entregas/lab-2/critica-spec.md`.
+- A SPEC passou a explicitar rota, estado observável, liberação do horário e casos de borda.
+- Foram acrescentados testes unitários e HTTP para espaços, tipo da justificativa, instante exato, IDs inválidos, prioridade do ID da URL, estado no `GET` e reutilização do horário.
+- O histórico não foi reescrito: a antecipação do código permanece documentada como erro do processo.
 
 **O que aprendemos:**
-- Revisores devem ter instrução explícita de não criar arquivos fora do projeto.
+- Cada laboratório deve respeitar seu portão: Lab 2 termina com SPEC criticada; Lab 4 começa a implementação.
+- Uma SPEC em rascunho não pode seguir para construção.
 - Verificar `git status` antes de commitar para detectar arquivos indesejados.
 
 **Ferramenta e modelo:** Claude Code, claude-haiku-4-5 (construtor/revisores), claude-sonnet-4-6 (orquestrador)

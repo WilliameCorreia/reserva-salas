@@ -82,7 +82,7 @@ export function criarReserva(reservas, pedido, agora = new Date()) {
  */
 export function cancelarReserva(reservas, pedido, agora = new Date()) {
   // CA-4: Validar se a reserva existe
-  if (!pedido?.id) {
+  if (pedido?.id === undefined || pedido?.id === null) {
     return { status: 400, erro: 'ID da reserva é obrigatório' };
   }
 
@@ -109,7 +109,7 @@ export function cancelarReserva(reservas, pedido, agora = new Date()) {
   const inicio = new Date(reserva.inicio);
   if (agora >= inicio) {
     // Reserva já começou
-    if (!pedido.justificativa || pedido.justificativa.trim().length === 0) {
+    if (typeof pedido.justificativa !== 'string' || pedido.justificativa.trim().length === 0) {
       return { status: 400, erro: 'Justificativa obrigatória quando a reserva já começou' };
     }
   }
